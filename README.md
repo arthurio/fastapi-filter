@@ -9,7 +9,7 @@
 
 **Required:**
 
-- Python: >=3.11, <4.0
+- Python: >=3.12, <4.0
 - Fastapi: >=0.115.0, <1.0
 - Pydantic: >=2.12.0, <3.0.0
 

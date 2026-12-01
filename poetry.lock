@@ -1074,7 +1074,6 @@ prompt_toolkit = ">=3.0.41,<3.1.0"
 pygments = ">=2.4.0"
 stack_data = "*"
 traitlets = ">=5.13.0"
-typing_extensions = {version = ">=4.6", markers = "python_version < \"3.12\""}
 
 [package.extras]
 all = ["ipython[black,doc,kernel,matplotlib,nbconvert,nbformat,notebook,parallel,qtconsole]", "ipython[test,test-extra]"]
@@ -3036,5 +3035,5 @@ sqlalchemy = ["SQLAlchemy"]
 
 [metadata]
 lock-version = "2.1"
-python-versions = ">=3.11,<4.0"
-content-hash = "166c1021fe0363ee2a35d5a73fa2d8092d33f02f723b172c45f8ca03de2bb422"
+python-versions = ">=3.12,<4.0"
+content-hash = "38d4e09318f61347637abdc719d9262f661773845eea48ed38daaad7d968f2b5"
