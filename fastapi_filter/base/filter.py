@@ -219,8 +219,8 @@ def _list_to_str_fields(Filter: type[BaseFilterModel]):
             # filter for example `int | float | None` is valid type and should not be transformed.
 
         if annotation is list or get_origin(annotation) is list:
-            if isinstance(field_info.default, Iterable):
-                field_info.default = ",".join(field_info.default)
+            if isinstance(field_info.default, Iterable) and not isinstance(field_info.default, str):
+                field_info.default = ",".join(str(item) for item in field_info.default)
             ret[name] = (str if f.is_required() else str | None, field_info)
         else:
             ret[name] = (f.annotation, field_info)
