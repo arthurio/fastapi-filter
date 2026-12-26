@@ -214,7 +214,7 @@ description = "Asynchronous Python ODM for MongoDB"
 optional = true
 python-versions = "<4.0,>=3.9"
 groups = ["main"]
-markers = "extra == \"beanie\" or extra == \"all\""
+markers = "python_version >= \"3.15\" and (extra == \"beanie\" or extra == \"all\")"
 files = [
     {file = "beanie-2.0.0-py3-none-any.whl", hash = "sha256:0d5c0e0de09f2a316c74d17bbba1ceb68ebcbfd3046ae5be69038b2023682372"},
     {file = "beanie-2.0.0.tar.gz", hash = "sha256:07982e42618cea01722f62d2b4028514a508a2c2c2c71ff85f07f6009112ffb3"},
@@ -238,6 +238,38 @@ queue = ["beanie-batteries-queue (>=0.2)"]
 snappy = ["pymongo[snappy] (>=4.11.0,<5.0.0)"]
 test = ["asgi-lifespan (>=1.0.1)", "dnspython (>=2.1.0)", "fastapi (>=0.100)", "httpx (>=0.23.0)", "pre-commit (>=3.5.0)", "pydantic-extra-types (>=2)", "pydantic-settings (>=2)", "pydantic[email]", "pyright (>=0)", "pytest (>=8.3.3)", "pytest-asyncio (>=0.24.0)", "pytest-cov (>=5.0.0)"]
 zstd = ["pymongo[zstd] (>=4.11.0,<5.0.0)"]
+
+[[package]]
+name = "beanie"
+version = "2.4.0"
+description = "Asynchronous Python ODM for MongoDB"
+optional = true
+python-versions = "<3.16,>=3.10"
+groups = ["main"]
+markers = "python_version < \"3.15\" and (extra == \"beanie\" or extra == \"all\")"
+files = [
+    {file = "beanie-2.4.0-py3-none-any.whl", hash = "sha256:832aa39c0b69d4b1b6a10711bc63e65313ace671df7b064f71d4bd5dcac21dcb"},
+    {file = "beanie-2.4.0.tar.gz", hash = "sha256:70d5efaba0de8f0373312d0f3764a98b54989101cc24207fdc49dc9cb78417f0"},
+]
+
+[package.dependencies]
+click = ">=7"
+dnspython = {version = ">=2.9.2", markers = "python_version >= \"3.11\""}
+pydantic = ">=2.4,<3.0"
+pymongo = ">=4.18.3,<5.0.0"
+typing-extensions = ">=4.7"
+
+[package.extras]
+aws = ["pymongo[aws] (>=4.11.0,!=4.15.0,<5.0.0)"]
+ci = ["requests", "tomli (>=2.2.1,<3.0.0) ; python_version < \"3.11\"", "tomli-w (>=1.0.0,<2.0.0)", "types-requests"]
+doc = ["Markdown (>=3.3)", "Pygments (>=2.8.0)", "jinja2 (>=3.0.3)", "mkdocs (>=1.4)", "mkdocs-material (>=9.0)", "pydoc-markdown (>=4.8)"]
+encryption = ["pymongo[encryption] (>=4.11.0,!=4.15.0,<5.0.0)"]
+gssapi = ["pymongo[gssapi] (>=4.11.0,!=4.15.0,<5.0.0)"]
+ocsp = ["pymongo[ocsp] (>=4.11.0,!=4.15.0,<5.0.0)"]
+queue = ["beanie-batteries-queue (>=0.2)"]
+snappy = ["pymongo[snappy] (>=4.11.0,!=4.15.0,<5.0.0)"]
+test = ["asgi-lifespan (>=1.0.1)", "dnspython (>=2.7.0) ; python_version < \"3.11\"", "dnspython (>=2.9.2) ; python_version >= \"3.11\"", "fastapi (<0.130.0)", "httpx (>=0.23.0)", "mypy (>=1.11)", "pre-commit (>=3.5.0)", "pydantic-extra-types (>=2)", "pydantic-settings (>=2)", "pydantic[email]", "pyright (>=0)", "pytest (>=9.0.0)", "pytest-asyncio (>=1.3.0)", "pytest-cov (>=7.0.0)", "ruff (==0.14.14)", "time-machine (>=3.2.0)"]
+zstd = ["pymongo[zstd] (>=4.11.0,!=4.15.0,<5.0.0)"]
 
 [[package]]
 name = "black"
@@ -672,7 +704,7 @@ files = [
     {file = "dnspython-2.8.0-py3-none-any.whl", hash = "sha256:01d9bbc4a2d76bf0db7c1f729812ded6d912bd318d3b1cf81d30c0f845dbf3af"},
     {file = "dnspython-2.8.0.tar.gz", hash = "sha256:181d3c6996452cb1189c4046c61599b84a5a86e099562ffde77d26984ff26d0f"},
 ]
-markers = {main = "extra == \"mongoengine\" or extra == \"all\" or extra == \"beanie\""}
+markers = {main = "python_version >= \"3.15\" and (extra == \"mongoengine\" or extra == \"all\" or extra == \"beanie\") or extra == \"mongoengine\" or extra == \"all\""}
 
 [package.extras]
 dev = ["black (>=25.1.0)", "coverage (>=7.0)", "flake8 (>=7)", "hypercorn (>=0.17.0)", "mypy (>=1.17)", "pylint (>=3)", "pytest (>=8.4)", "pytest-cov (>=6.2.0)", "quart-trio (>=0.12.0)", "sphinx (>=8.2.0)", "sphinx-rtd-theme (>=3.0.0)", "twine (>=6.1.0)", "wheel (>=0.45.0)"]
@@ -682,6 +714,28 @@ doq = ["aioquic (>=1.2.0)"]
 idna = ["idna (>=3.10)"]
 trio = ["trio (>=0.30)"]
 wmi = ["wmi (>=1.5.1) ; platform_system == \"Windows\""]
+
+[[package]]
+name = "dnspython"
+version = "2.9.2"
+description = "DNS toolkit"
+optional = false
+python-versions = ">=3.11"
+groups = ["main", "dev"]
+files = [
+    {file = "dnspython-2.9.2-py3-none-any.whl", hash = "sha256:af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8"},
+    {file = "dnspython-2.9.2.tar.gz", hash = "sha256:8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9"},
+]
+markers = {main = "python_version < \"3.15\" and (extra == \"beanie\" or extra == \"all\" or extra == \"mongoengine\")", dev = "python_version < \"3.15\""}
+
+[package.extras]
+dev = ["black (>=26.5)", "coverage (>=7.15)", "hypercorn (>=0.18.0)", "pyright (>=1.1.411)", "pytest (>=9.1)", "pytest-cov (>=7.1)", "quart-trio (>=0.12.0)", "ruff (>=0.16.0)", "sphinx (>=9.1.0) ; python_full_version >= \"3.12.0\"", "sphinx-rtd-theme (>=3.1.0) ; python_full_version >= \"3.12.0\"", "trustme (>=1.2.1)", "ty (>=0.0.85)"]
+dnssec = ["cryptography (>=50)"]
+doh = ["h2 (>=4.4)", "httpcore2 (>=2.13)", "httpx2 (>=2.13)"]
+doq = ["aioquic (>=1.3.0)"]
+idna = ["idna (>=3.20)"]
+trio = ["trio (>=0.34)"]
+wmi = ["wmi (>=1.5.1) ; sys_platform == \"win32\""]
 
 [[package]]
 name = "docstring-to-markdown"
@@ -1135,7 +1189,7 @@ description = ""
 optional = true
 python-versions = "<4.0,>=3.8"
 groups = ["main"]
-markers = "extra == \"beanie\" or extra == \"all\""
+markers = "python_version >= \"3.15\" and (extra == \"beanie\" or extra == \"all\")"
 files = [
     {file = "lazy-model-0.3.0.tar.gz", hash = "sha256:e425a189897dc926cc79af196a7cb385d1fd3ac7a7bccb4436fc93661f63b811"},
     {file = "lazy_model-0.3.0-py3-none-any.whl", hash = "sha256:67c112cad3fbc1816d32c070bf3b3ac1f48aefeb4e46e9eb70e12acc92c6859d"},
@@ -2026,7 +2080,7 @@ description = "PyMongo - the Official MongoDB Python driver"
 optional = true
 python-versions = ">=3.9"
 groups = ["main"]
-markers = "extra == \"mongoengine\" or extra == \"all\" or extra == \"beanie\""
+markers = "python_version >= \"3.15\" and (extra == \"mongoengine\" or extra == \"all\" or extra == \"beanie\") or extra == \"mongoengine\" or extra == \"all\""
 files = [
     {file = "pymongo-4.17.0-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:47b021363cd923ace5edc7a1d63c0ff8a6d9d43859b8a1ba23645f5afae63221"},
     {file = "pymongo-4.17.0-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:422fa50d7d7f5c22ea0953554396c9ef95684a2d775f860bd75a7b510538dfca"},
@@ -2111,6 +2165,101 @@ encryption = ["certifi (>=2023.7.22) ; os_name == \"nt\" or sys_platform == \"da
 gssapi = ["pykerberos (>=1.2.4) ; os_name != \"nt\"", "winkerberos (>=0.5.0) ; os_name == \"nt\""]
 ocsp = ["certifi (>=2023.7.22) ; os_name == \"nt\" or sys_platform == \"darwin\"", "cryptography (>=42.0.0)", "pyopenssl (>=23.2.0)", "requests (>=2.23.0,<3.0)", "service-identity (>=23.1.0)"]
 snappy = ["python-snappy (>=0.6.0)"]
+test = ["importlib-metadata (>=7.0) ; python_version < \"3.13\"", "pytest (>=8.2)", "pytest-asyncio (>=0.24.0)"]
+zstd = ["backports-zstd (>=1.0.0) ; python_version < \"3.14\""]
+
+[[package]]
+name = "pymongo"
+version = "4.20.3"
+description = "PyMongo - the Official MongoDB Python driver"
+optional = true
+python-versions = ">=3.11"
+groups = ["main"]
+markers = "python_version < \"3.15\" and (extra == \"mongoengine\" or extra == \"all\" or extra == \"beanie\")"
+files = [
+    {file = "pymongo-4.20.3-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:87822d0b093cbd71af00823822ee713b3e4ec7d8fa1bf50079def8a9cdff4631"},
+    {file = "pymongo-4.20.3-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:5e75fef975eb24caba2eb3a52d3626edb0e7f8e384200fd9975a105b67817b40"},
+    {file = "pymongo-4.20.3-cp311-cp311-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:0b14e9102ee1034ef90ad0dad6b4ea16925c7dccf044ae731075c4f86e8c2876"},
+    {file = "pymongo-4.20.3-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:9433cbb8ca1c778434a1c74962c4d480d1231d0974df1b77ac5b820c8eb34fc6"},
+    {file = "pymongo-4.20.3-cp311-cp311-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:dfbd4f7f46669b6e40375b6a631b8f4f11920a420cbe51e72774a0a3e2e85cd4"},
+    {file = "pymongo-4.20.3-cp311-cp311-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:61124765022038aa328b22f5c5fdf29639e5eb402c62e2b674052e974b8e348e"},
+    {file = "pymongo-4.20.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5914e2b4666d8d114bf95078eeb12f03c9e30ef488d291504c42cc5c57a0c458"},
+    {file = "pymongo-4.20.3-cp311-cp311-win32.whl", hash = "sha256:6d42bc2db00dd35aa6b3a2014228de27e3b1a86785dff0e7bc89e4c8f02f5503"},
+    {file = "pymongo-4.20.3-cp311-cp311-win_amd64.whl", hash = "sha256:cb27a642762a9e0da84140dcf209869084e699e31c3d8c149b8bc6f83d118a8b"},
+    {file = "pymongo-4.20.3-cp311-cp311-win_arm64.whl", hash = "sha256:1bd9c58f0f24685e059b5bd468e03c5a53e7cffb98d22a0a53cf3733d8a9d29e"},
+    {file = "pymongo-4.20.3-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:0990517d660452b6e14262f8c867cb90fe29061079c774af11aa6dd0c52a7a3a"},
+    {file = "pymongo-4.20.3-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:49368f080f45cdb85e198a9275d04c69c1cb61e5ad06eb0cdaf28d0f65d253fd"},
+    {file = "pymongo-4.20.3-cp312-cp312-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:89e0ba4330301c5b26a60d8a9d8ab1c3b5bd58e733acb5494e43687fd0ed17e1"},
+    {file = "pymongo-4.20.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:68f7088b8e3d9724d4f63c6cbd89139fbf30f7a56c7dea1a51e22ce8a4db19dc"},
+    {file = "pymongo-4.20.3-cp312-cp312-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:ff56e41439857426dd0222c81e057f04a7ea742c9c1bda03fdff680885677db2"},
+    {file = "pymongo-4.20.3-cp312-cp312-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:fa8f43372bbeea7bd535a5a0c4627ffed39373777c6eb6b2e6181c8aff2789c1"},
+    {file = "pymongo-4.20.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9d87dbf0e7ce9cf1b1d3ba6afb29fb947fbeb682232d3a497a5569a5c3913e84"},
+    {file = "pymongo-4.20.3-cp312-cp312-win32.whl", hash = "sha256:0a8a33dcdd34e23c4a28ca0c7146d825171f9d7a67479c5574b9ef1650944504"},
+    {file = "pymongo-4.20.3-cp312-cp312-win_amd64.whl", hash = "sha256:6b62e04f827c8ee603955873d9ffa827ee4e91830df1cd1f53e4732bda89b537"},
+    {file = "pymongo-4.20.3-cp312-cp312-win_arm64.whl", hash = "sha256:50a6fb136dc69751394ad284d8335d0416bfbd22a7d30e611199fa76b114b51e"},
+    {file = "pymongo-4.20.3-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:d7159f7a004107ace485ba98beff40fccd8436665a78e9f723b0c5945040598f"},
+    {file = "pymongo-4.20.3-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:953e6aa0e090504b681992f813ed6d77d09a6e3fea7c295fcf270612dc60a05b"},
+    {file = "pymongo-4.20.3-cp313-cp313-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:3938b2ff707feaab61332a4339e3a984cec47306746930ae463afe26a684b606"},
+    {file = "pymongo-4.20.3-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:47870eb918a515ccecff90a7c22660ac4df3f334c2fd97a4c05f0049b575558c"},
+    {file = "pymongo-4.20.3-cp313-cp313-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:0f7e81d123b3af37d72ae2a89412505720eafa5d6c51c42ddff7dc6363f8a3a0"},
+    {file = "pymongo-4.20.3-cp313-cp313-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:4dbbe0bdba5c9b49e523a81af48b5776bda3560df6179ceb00d8b01afe05310b"},
+    {file = "pymongo-4.20.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:61077cdde165377af5be2dfb71fba9fbb788263ac486a10c7d18d5cba8223ce9"},
+    {file = "pymongo-4.20.3-cp313-cp313-win32.whl", hash = "sha256:eaefd5e67db828b8b5501ca01945c4086dfa56ee3dc93f40b986e74b6e9b759b"},
+    {file = "pymongo-4.20.3-cp313-cp313-win_amd64.whl", hash = "sha256:bcd3a5c9e53852e2fe4e5788cf947682e94034660b5b606733350791adf6b300"},
+    {file = "pymongo-4.20.3-cp313-cp313-win_arm64.whl", hash = "sha256:c7c6bac3a8212f623346b28d01ce2f5d746d86b04511b217088114723a06ff8b"},
+    {file = "pymongo-4.20.3-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:a0c9ef05d274667ce7786c31ac876b08757eb1fd6abbf9d6a4ee8385b25b00dd"},
+    {file = "pymongo-4.20.3-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:8e85203cf28c5ca8bb398cf1ba286fcc70baa2c2dd443cefd9a2ad15a279d252"},
+    {file = "pymongo-4.20.3-cp314-cp314-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:0e57bc1a94694afce61c4eec665f3c201626918410cf44ca49dbf00c1304295e"},
+    {file = "pymongo-4.20.3-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:2f7bd307339da22475fa26554e3e0983bc910e87b74e169e11185509a71e3302"},
+    {file = "pymongo-4.20.3-cp314-cp314-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:eb8f6f73362a55e7cbe9e0c2cf6d43ab1aeaeca7a686e6f831831b83dfe903a2"},
+    {file = "pymongo-4.20.3-cp314-cp314-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:cc795ba707d07c6ff41010057ea8b6b85694d3632ee80df456ce732fc498ba67"},
+    {file = "pymongo-4.20.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9bb92d779a9cf384361ffa0dd6eb9fb019caf628d0f1f7891427815a78fadc6c"},
+    {file = "pymongo-4.20.3-cp314-cp314-win32.whl", hash = "sha256:e9cde1f458cdc20b8b707b57ac32f9e4869f54f510fc602e303e6206099783f2"},
+    {file = "pymongo-4.20.3-cp314-cp314-win_amd64.whl", hash = "sha256:175bb965fb497166eeacc55c9f395ffc77720bc3a5fc1682c8a81a3ee540b26d"},
+    {file = "pymongo-4.20.3-cp314-cp314-win_arm64.whl", hash = "sha256:d5c48d9a3459aab0696b8d10e30e41d93075964fc4668f10dc1c0049741b6a65"},
+    {file = "pymongo-4.20.3-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:153f25c6ec7f1f94028709aa0b361e068cfb65e685070f6a388e849edf945dd3"},
+    {file = "pymongo-4.20.3-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:8096d0ee9d51a3d3e9daf010a8e45efe93acc8ce3d359db9d8968b530ed58d79"},
+    {file = "pymongo-4.20.3-cp314-cp314t-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:311a365c9b2e609006d9fbf0bd36d87e2817daa7d3fb1b28749ded8add57feae"},
+    {file = "pymongo-4.20.3-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:e958c32b3b3533d568ce494c1ab5f983d84fbefb93f4b79a778de705dc39a958"},
+    {file = "pymongo-4.20.3-cp314-cp314t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:5a24819d34a29ab4730c7878629504d7b74037152e6d3b168a7c2212ca3c4ed0"},
+    {file = "pymongo-4.20.3-cp314-cp314t-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:dbc8ed6e076fd240dcdb12dab8dafe0d7a4144e774f5991f8d1616de7f65cb3e"},
+    {file = "pymongo-4.20.3-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5fb2c62c450c8e9a39b55a5f2015063ba543fa2d37203fc91a33b28949a98f20"},
+    {file = "pymongo-4.20.3-cp314-cp314t-win32.whl", hash = "sha256:e850162677478f7a640ad7739548444d91555778d3f673ad25df5b5960b3689d"},
+    {file = "pymongo-4.20.3-cp314-cp314t-win_amd64.whl", hash = "sha256:ccdf6b3e8e5cfe86a622ac425ecd73b14808c5ef757f087d6d30b9d03e1f5793"},
+    {file = "pymongo-4.20.3-cp314-cp314t-win_arm64.whl", hash = "sha256:ab8fb18fd004dc16c6cf6052a26ae6ed006d9f07e58815d000708e8370819e30"},
+    {file = "pymongo-4.20.3-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:4efe76690ff50e18897796a952ea01630b2891505a5d53e124b784a265fa777e"},
+    {file = "pymongo-4.20.3-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:1ac3f4955902c56fa36b65aac020d2e08727614e495534eff4b82b579f6aee48"},
+    {file = "pymongo-4.20.3-cp315-cp315-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:f80e72063b390dc414729de9f217692bb612e06bf4b0d9ef5c392484d37def0d"},
+    {file = "pymongo-4.20.3-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:dad194085ecc271d4ff70e454677e612229a9dd9d700a4760f0e744c3b67f205"},
+    {file = "pymongo-4.20.3-cp315-cp315-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:af2bf7c7ee9c9d80e0cee09658f0808e6d60cc5c91ec43e108f0ce965c14c2b9"},
+    {file = "pymongo-4.20.3-cp315-cp315-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:6120e17b84269525cc2d6f1f3695fce6cc9916e3c4aa079ec8b936374c019acb"},
+    {file = "pymongo-4.20.3-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:c8d7632233adce565a9dc54d2d84fe1d3413ecd36399b11e83a5c57b1e89ad3c"},
+    {file = "pymongo-4.20.3-cp315-cp315-win32.whl", hash = "sha256:3edaeccea9b4134735d074f858f1ab8be058a6a068fcaea720079e1f460ed9b7"},
+    {file = "pymongo-4.20.3-cp315-cp315-win_amd64.whl", hash = "sha256:defa810a5f2144fdeaca99a419500337ab67331aee0395cde8bfe4452edee897"},
+    {file = "pymongo-4.20.3-cp315-cp315-win_arm64.whl", hash = "sha256:23ba3bb3ef108a9540af704e18c690bff2118b73c53501d2512331f7abc4ebed"},
+    {file = "pymongo-4.20.3-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:a3a55c814c0c3b7724384db4cddbbe16f431c48a3ed697dcb1d4de7fee517162"},
+    {file = "pymongo-4.20.3-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:1e90b357d65d362c15d260f47ea90906cb401c69d71619f3310d4283feae5c6f"},
+    {file = "pymongo-4.20.3-cp315-cp315t-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:e0f1e777f96ff08ed37060696b013087361f5d4394fceed04607523e48a01980"},
+    {file = "pymongo-4.20.3-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:e29da550290cc93b401cbe6cfaa1896955dcfa38a5955fb5fa2325a5733514d0"},
+    {file = "pymongo-4.20.3-cp315-cp315t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:48f38c21eb8d0ec6df8a4935b823c1f7810fb7691acab997dee1d5318310a06b"},
+    {file = "pymongo-4.20.3-cp315-cp315t-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:ad0af4092dba08eb562341bf0a575d3becb98df4803a9f9d151ecc714b2fa6b6"},
+    {file = "pymongo-4.20.3-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9fc05f09add5637d84f522de81ee353bd4d7b4bbb2e49e9a5986c16339438c61"},
+    {file = "pymongo-4.20.3-cp315-cp315t-win32.whl", hash = "sha256:3f6b74be60c8aaf1315e28821661b84920e84beaf51b86771e723be9d11522e1"},
+    {file = "pymongo-4.20.3-cp315-cp315t-win_amd64.whl", hash = "sha256:d9fa2ced788e34db160e0906ac5cc81a6bd8f1adce1bb571c0e22348f27bee2f"},
+    {file = "pymongo-4.20.3-cp315-cp315t-win_arm64.whl", hash = "sha256:06e5badf8ac70af1ef0d27f1c691ce811b9a4d9c4fd59dfd0c72fad84740afaa"},
+    {file = "pymongo-4.20.3.tar.gz", hash = "sha256:2dc2e0ac5a1ee464889d22673c63942dcd5bc41ce231c7d5e29208efcc9ea450"},
+]
+
+[package.dependencies]
+dnspython = ">=2.7.0,<3.0.0"
+
+[package.extras]
+aws = ["pymongo-auth-aws (>=1.3.0,<2.0.0)"]
+docs = ["furo (==2025.12.19)", "readthedocs-sphinx-search (>=0.3,<1.0)", "sphinx (>=5.3,<9)", "sphinx-autobuild (>=2024.10.3)", "sphinx-rtd-theme (>=3.1.0,<4)", "sphinxcontrib-shellcheck (>=1.1.2,<2)"]
+encryption = ["certifi (>=2023.7.22) ; os_name == \"nt\" or sys_platform == \"darwin\"", "pymongo-auth-aws (>=1.3.0,<2.0.0)", "pymongocrypt (>=1.21.0,<2.0.0)"]
+gssapi = ["pykerberos (>=1.2.4) ; os_name != \"nt\"", "winkerberos (>=0.12.2) ; os_name == \"nt\""]
+ocsp = ["certifi (>=2023.7.22) ; os_name == \"nt\" or sys_platform == \"darwin\"", "cryptography (>=47.0.0)", "pyopenssl (>=26.2.0)", "requests (>=2.23.0,<3.0)", "service-identity (>=24.2.0)"]
+snappy = ["python-snappy (>=0.7.3)"]
 test = ["importlib-metadata (>=7.0) ; python_version < \"3.13\"", "pytest (>=8.2)", "pytest-asyncio (>=0.24.0)"]
 zstd = ["backports-zstd (>=1.0.0) ; python_version < \"3.14\""]
 
